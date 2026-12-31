@@ -2,3 +2,4 @@
 *.app/
 mac/vendor/
 mac/build/
+mac/dist/

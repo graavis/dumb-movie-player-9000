@@ -1,8 +1,9 @@
 #!/bin/bash
-# Makes small test movies in the folder given as the first argument.
+# Makes small test movies in the folder given as the first argument. Needs a full ffmpeg (brew install ffmpeg);
+# the one inside the app is too small for this. Set FFMPEG to use a certain one.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); cd "$HERE/.."
-FF="$PWD/vendor/ffmpeg/ffmpeg -nostdin -v error -y"; OUT=$1; mkdir -p "$OUT"; cd "$OUT"
+FF="${FFMPEG:-ffmpeg} -nostdin -v error -y"; OUT=$1; mkdir -p "$OUT"; cd "$OUT"
 cat > lv.srt <<'S'
 1
 00:00:01,000 --> 00:00:03,000

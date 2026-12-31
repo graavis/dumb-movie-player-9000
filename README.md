@@ -15,6 +15,14 @@ The subtitles are enormous. The movie is a small squashed strip at the bottom, a
 - Uses the subtitles inside the movie, or an `.srt` you drop on the window (UTF-8 or Windows-1257).
 - Subtitles stored as pictures (Blu-ray PGS) are read into real text on your own Mac. Nothing is uploaded.
 
+## Download
+
+**Mac:** get the `.dmg` from the [latest release](https://github.com/graavis/dumb-movie-player-9000/releases/latest), open it, and drag the app to Applications. It is for Apple silicon Macs with macOS 14 or later, though so far only macOS 27 has seen it.
+
+The app is not notarized by Apple, so macOS will refuse to open it the first time. Try to open it once, then go to System Settings > Privacy & Security, scroll down, and click Open Anyway.
+
+**Windows:** in progress. The movie will be just as small there.
+
 ## Controls
 
 | | |
@@ -29,19 +37,17 @@ Seeking, volume, sound track, subtitle track and subtitle delay are in the small
 
 ## Build it on a Mac
 
-You need macOS 14 or later, the Xcode command line tools, and ffmpeg:
+You need macOS 14 or later and the Xcode command line tools (`xcode-select --install`). Then:
 
 ```bash
-xcode-select --install
-brew install ffmpeg
 ./mac/build.sh
 ```
 
-This makes `mac/Dumb Movie Player 9000.app`, with its own copy of ffmpeg inside. To use an ffmpeg from somewhere else, set `FFMPEG_DIR` to a folder that has both `ffmpeg` and `ffprobe`.
-
-Build it on the Mac that will run it. It has only been tested on an Apple silicon Mac with macOS 27.
+This makes `mac/Dumb Movie Player 9000.app`. The first build also downloads the ffmpeg source and builds a small copy of it for the app, which takes a minute or two. `./mac/make-dmg.sh` makes the installer.
 
 ### Tests
+
+The tests make their own movies, which needs a full ffmpeg (`brew install ffmpeg`).
 
 ```bash
 ./mac/build.sh test
@@ -60,6 +66,6 @@ Replace `text` with `pictures` or `fullscreen` for the other two runs.
 - While a movie is open, a temporary copy about the size of the movie sits in the cache folder.
 - You will not see much of the movie.
 
-## Windows
+## Credits
 
-In progress. The movie will be just as small there.
+Movies are opened by [FFmpeg](https://ffmpeg.org) 9.1, licensed under the [LGPL 2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). Its source is attached to each release, and `mac/build-ffmpeg.sh` shows how the Mac copy is built.

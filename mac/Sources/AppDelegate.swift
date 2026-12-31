@@ -32,6 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             bar.addItem(item)
         }
         add("Dumb Movie Player 9000", [
+            NSMenuItem(title: "About Dumb Movie Player 9000", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: ""),
             NSMenuItem(title: "Hide", action: #selector(NSApplication.hide), keyEquivalent: "h"),
             NSMenuItem(title: "Quit Dumb Movie Player 9000", action: #selector(NSApplication.terminate), keyEquivalent: "q")])
         let open = NSMenuItem(title: "Open…", action: #selector(Player.chooseFile), keyEquivalent: "o")
