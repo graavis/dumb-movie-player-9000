@@ -1,0 +1,4 @@
+.DS_Store
+*.app/
+mac/vendor/
+mac/build/
