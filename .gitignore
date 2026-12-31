@@ -3,3 +3,7 @@
 mac/vendor/
 mac/build/
 mac/dist/
+windows/**/bin/
+windows/**/obj/
+windows/dist/
+windows/App/tessdata/

@@ -1,0 +1,85 @@
+name: Windows
+on:
+  push:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  pull_request:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Release to put the installer in, such as v1.0.0. Leave empty to only test.
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The part that does not need Windows, and the sample movies for the part that does.
+  text:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg python3-pil
+      - run: windows/Tests/make-samples.sh samples
+      - run: dotnet run --project windows/Tests -- samples
+      - uses: actions/upload-artifact@v4
+        with: { name: samples, path: samples, retention-days: 3 }
+
+  app:
+    needs: text
+    runs-on: windows-latest
+    defaults: { run: { working-directory: windows } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - uses: actions/download-artifact@v4
+        with: { name: samples, path: windows/samples }
+      - run: ./build.ps1 -TessdataOnly
+      - run: dotnet build UiTests -c Release -o uitest
+      - name: Drive the real window
+        timeout-minutes: 6
+        run: ./uitest/UiTests.exe samples shots
+      - name: Build the installer
+        if: always()
+        run: |
+          choco install innosetup --no-progress -y | Out-Null
+          ./build.ps1
+      - name: Install it, run the installed copy, uninstall it
+        if: always()
+        timeout-minutes: 5
+        run: ./Tests/try-installer.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: windows/shots, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: installer, path: windows/dist/*.exe, retention-days: 30 }
+
+  # The source of the VLC engine in the installer, to put next to it in a release.
+  vlc-source:
+    if: inputs.release
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsSLO https://get.videolan.org/vlc/3.0.24/vlc-3.0.24.tar.xz
+          curl -fsSL https://get.videolan.org/vlc/3.0.24/vlc-3.0.24.tar.xz.sha256 | tee sum
+          sha256sum -c sum
+      - uses: actions/upload-artifact@v4
+        with: { name: vlc-source, path: vlc-3.0.24.tar.xz, retention-days: 30, compression-level: 0 }
+
+  release:
+    if: inputs.release
+    needs: [app, vlc-source]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: '{installer,vlc-source}', merge-multiple: true, path: files }
+      - run: sha256sum files/* && gh release upload "$TAG" files/* --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release }}

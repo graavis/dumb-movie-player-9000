@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <RootNamespace>DumbMoviePlayer</RootNamespace>
+    <AssemblyName>Dumb Movie Player 9000</AssemblyName>
+    <Version>1.0.0</Version>
+    <StartupObject>DumbMoviePlayer.Program</StartupObject>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+    <VlcWindowsArm64Enabled>false</VlcWindowsArm64Enabled>
+    <VlcWindowsX64Enabled>true</VlcWindowsX64Enabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+    <PackageReference Include="LibVLCSharp" Version="3.10.2" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.24" />
+    <PackageReference Include="Tesseract" Version="5.2.0" />
+    <Content Include="tessdata/*.traineddata" CopyToOutputDirectory="PreserveNewest" LinkBase="tessdata" />
+    <Content Include="../licenses/*" CopyToOutputDirectory="PreserveNewest" LinkBase="licenses" />
+  </ItemGroup>
+  <!-- Only the parts of VLC that play a local file. This also leaves out everything that is GPL, such as its x264 encoder. -->
+  <PropertyGroup>
+    <VlcParts>access\libfilesystem;audio_filter\libaudio_format;audio_filter\libsimple_channel_mixer;audio_filter\libtrivial_channel_mixer;audio_filter\libheadphone_channel_mixer;audio_filter\libdolby_surround_decoder;audio_filter\libspeex_resampler;audio_filter\libugly_resampler;audio_mixer\lib%2A;audio_output\libadummy;audio_output\libdirectsound;audio_output\libmmdevice;audio_output\libwasapi;audio_output\libwaveout;codec\libadpcm;codec\libaes3;codec\libaraw;codec\libavcodec;codec\libdav1d;codec\libddummy;codec\libdmo;codec\libflac;codec\libg711;codec\libjpeg;codec\liblpcm;codec\libmft;codec\libmpg123;codec\libopus;codec\libpng;codec\librawvideo;codec\libspeex;codec\libtheora;codec\libuleaddvaudio;codec\libvorbis;codec\libvpx;demux\libasf;demux\libavi;demux\libes;demux\libflacsys;demux\libh26x;demux\libmjpeg;demux\libmkv;demux\libmp4;demux\libmpgv;demux\libnsv;demux\libogg;demux\libps;demux\libpva;demux\librawdv;demux\libts;demux\libvc1;demux\libwav;packetizer\lib%2A;stream_filter\libcache_block;stream_filter\libcache_read;stream_filter\libprefetch;stream_filter\libskiptags;video_chroma\lib%2A;video_filter\libscale;video_filter\libtransform;video_output\libvdummy;video_output\libvmem</VlcParts>
+  </PropertyGroup>
+  <ItemGroup>
+    <VlcPart Include="$(VlcParts)" />
+    <VlcWindowsX64IncludeFiles Include="libvlc.dll;libvlccore.dll" />
+    <VlcWindowsX64IncludeFiles Include="@(VlcPart->'plugins\%(Identity)_plugin.dll')" />
+  </ItemGroup>
+</Project>

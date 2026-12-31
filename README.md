@@ -66,6 +66,37 @@ Replace `text` with `pictures` or `fullscreen` for the other two runs.
 - While a movie is open, a temporary copy about the size of the movie sits in the cache folder.
 - You will not see much of the movie.
 
+## Windows
+
+The same joke, as a Windows app. It needs 64-bit Windows 10 or 11.
+
+Run `Dumb-Movie-Player-9000-Windows-Setup.exe` from the [latest release](https://github.com/graavis/dumb-movie-player-9000/releases/latest). It installs for you alone, so it does not ask for an administrator. The installer is not signed, so Windows will probably say that it protected your PC. Click **More info**, then **Run anyway**, if you trust a movie player that hides the movie.
+
+| | |
+|---|---|
+| Open a movie or `.srt` | drop it on the window, or Ctrl+O |
+| Play / pause | space |
+| Skip 5 seconds | ← → |
+| Giant Text | Ctrl+G |
+| Fullscreen | F11, and Esc to leave |
+
+What is different from the Mac:
+
+- Movies start right away, without a temporary copy, because VLC's engine plays them as they are.
+- The subtitles inside `.mkv`, `.webm`, `.mp4` and `.mov` files are used. For anything else, drop an `.srt` on the window.
+- Picture subtitles are read with Tesseract, on your own computer, in English, Latvian, Lithuanian, Estonian, German, French, Spanish, Italian, Portuguese and Russian. Others stay pictures.
+- The letters are Roboto Flex, since Windows has no font that stretches far enough.
+
+### Build it on Windows
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), and [Inno Setup 6](https://jrsoftware.org/isinfo.php) if you want the installer:
+
+```powershell
+./windows/build.ps1
+```
+
+This makes the player in `windows/dist/app` and the installer in `windows/dist`. GitHub Actions does the same for every change, and drives the real window through [the tests](windows/UiTests/Program.cs).
+
 ## Credits
 
-Movies are opened by [FFmpeg](https://ffmpeg.org) 9.1, licensed under the [LGPL 2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). Its source is attached to each release, and `mac/build-ffmpeg.sh` shows how the Mac copy is built.
+Movies are opened by [FFmpeg](https://ffmpeg.org) 9.1, licensed under the [LGPL 2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). Its source is attached to each release, and `mac/build-ffmpeg.sh` shows how the Mac copy is built. The Windows app uses VLC's engine instead, and [these other things](windows/licenses/THIRD-PARTY.txt).

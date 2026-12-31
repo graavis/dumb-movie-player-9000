@@ -1,0 +1,19 @@
+Dumb Movie Player 9000 for Windows stands on the shoulders of people who took video seriously.
+
+VLC engine (libVLC 3.0.24 and plugins, unmodified)   LGPL 2.1 or later   https://www.videolan.org/vlc/libvlc.html
+    Includes FFmpeg's libavcodec and other libraries under LGPL compatible terms.
+    Source: https://get.videolan.org/vlc/3.0.24/vlc-3.0.24.tar.xz (its contrib folder says where to get the
+    libraries inside it). A copy is attached to the release this program came from.
+    The .dll files are in the libvlc folder. You may replace them with your own build of the same version.
+LibVLCSharp 3.10.2                                   LGPL 2.1 or later   https://code.videolan.org/videolan/LibVLCSharp
+Tesseract 5.0 and its .NET wrapper 5.2.0             Apache 2.0          https://github.com/tesseract-ocr/tesseract
+    with the "fast" language data 4.1.0              Apache 2.0          https://github.com/tesseract-ocr/tessdata_fast
+Leptonica 1.82.0                                     BSD 2-clause        http://www.leptonica.org
+    Copyright (C) 2001-2020 Leptonica. Redistribution in source and binary forms, with or without modification,
+    is permitted under the terms at http://www.leptonica.org/about-the-license.html. Provided "as is", without warranty.
+Roboto Flex                                          SIL OFL 1.1         https://github.com/googlefonts/roboto-flex
+HarfBuzz and HarfBuzzSharp                           MIT                 https://github.com/harfbuzz/harfbuzz
+.NET 10                                              MIT                 https://github.com/dotnet
+Microsoft Visual C++ runtime                         Microsoft's terms for redistributable files
+
+The full texts of the LGPL 2.1, Apache 2.0 and OFL 1.1 are in this folder.
