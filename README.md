@@ -21,7 +21,7 @@ The subtitles are enormous. The movie is a small squashed strip at the bottom, a
 
 The app is not notarized by Apple, so macOS will refuse to open it the first time. Try to open it once, then go to System Settings > Privacy & Security, scroll down, and click Open Anyway.
 
-**Windows:** in progress. The movie will be just as small there.
+**Windows:** get the `Setup.exe` and run it. Windows will warn you about it, and [the Windows section](#windows) says what to click.
 
 ## Controls
 
